@@ -1,17 +1,18 @@
 import json
 from datetime import datetime
-from src.utils import get_date_range, reading_transactions, filter_date_transactions, total_user_expenses, \
-    total_user_receipts, get_currency_rate
+
+from src.utils import (filter_date_transactions, get_currency_rate, get_date_range, reading_transactions,
+                       total_user_expenses, total_user_receipts)
 
 
 def main_view():
     print("Введите дату в формате 'YYYY-MM-DD':")
 
     while True:
-        """ ВВод даты """
+        """ВВод даты"""
         user_date = input()
         try:
-            valid_date = datetime.strptime(user_date, '%Y-%m-%d')
+            valid_date = datetime.strptime(user_date, "%Y-%m-%d")
             print(f"Дата принята: {valid_date.date()}")
             break
         except ValueError:
@@ -20,23 +21,23 @@ def main_view():
     print("Введите период формирования отчета: W, M, Y или ALL.")
 
     while True:
-        """ Выбор периода """
+        """Выбор периода"""
         user_range = input()
         upper_user_range = user_range.upper()
-        if upper_user_range == 'W':
+        if upper_user_range == "W":
             print("Вы выбрали W — неделя, на которую приходится дата.")
             break
-        elif upper_user_range == 'M' or " ":
+        elif upper_user_range == "M" or " ":
             print("Вы выбрали M — месяц, на который приходится дата.")
             break
-        elif upper_user_range == 'Y':
+        elif upper_user_range == "Y":
             print("Вы выбрали Y — год, на который приходится дата.")
             break
-        elif upper_user_range == 'ALL':
+        elif upper_user_range == "ALL":
             print("Вы выбрали ALL — все данные до указанной даты.")
             break
         else:
-            print(f'Период {upper_user_range} недоступен. Выберете другой период.')
+            print(f"Период {upper_user_range} недоступен. Выберете другой период.")
 
     print("Формируем отчет за выбранные период")
 
@@ -48,7 +49,7 @@ def main_view():
     print("Вывести общую сумму расходов за выбранный период?")
 
     while True:
-        """ Общая сумма расходов """
+        """Общая сумма расходов"""
         user_expenses = input()
         upper_user_expenses = user_expenses.upper()
         if upper_user_expenses == "ДА":
@@ -61,7 +62,7 @@ def main_view():
     print("Вывести общую сумму поступлений за выбранный период?")
 
     while True:
-        """ Общая сумма поступлений """
+        """Общая сумма поступлений"""
         user_receipts = input()
         upper_user_receipts = user_receipts.upper()
         if upper_user_receipts == "ДА":

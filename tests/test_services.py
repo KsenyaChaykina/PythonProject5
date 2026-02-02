@@ -8,12 +8,12 @@ class TestFilterTransfers(unittest.TestCase):
     def test_get_transactions_by_name(self):
         expected_data = [
             {"Номер карты": 1, "Категория": "Переводы", "Описание": "Иван П."},
-            {"Номер карты": 5, "Категория": "Переводы", "Описание": "Елена С."}
+            {"Номер карты": 5, "Категория": "Переводы", "Описание": "Елена С."},
         ]
 
         expected_data_2 = [
             {"Номер карты": 1, "Категория": "Аптеки", "Описание": "Иван П."},
-            {"Номер карты": 5, "Категория": "Ж/д билеты", "Описание": "Елена С."}
+            {"Номер карты": 5, "Категория": "Ж/д билеты", "Описание": "Елена С."},
         ]
 
         result_json = get_transactions_by_name(expected_data)
@@ -27,5 +27,5 @@ class TestFilterTransfers(unittest.TestCase):
         self.assertEqual(len(result_data_2), 0)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()
