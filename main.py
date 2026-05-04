@@ -10,15 +10,15 @@ def main():
         print("Ввыберете раздел: События, Сервисы или Отчеты")
         """ Ввод раздела """
         user_range = input()
-        if user_range == 'События':
+        if user_range == "События":
             print("Вы выбрали категорию События.")
             return main_view()
             break
-        if user_range == 'Сервисы':
+        if user_range == "Сервисы":
             print("Вы выбрали категорию Сервисы. Вывожу переводы физическим лицам:")
             return get_transactions_by_name(reading_transactions())
             break
-        if user_range == 'Отчеты':
+        if user_range == "Отчеты":
             print("Вы выбрали категорию Отчеты.")
             print("Введите категорию:")
             input_1 = input()
